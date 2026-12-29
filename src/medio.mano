@@ -1,0 +1,5 @@
+# Black Beard, medio: lo escrito a mano (work/notas.txt y work/gen.py)
+D 0x55F0 0x5EF0 caida_y_objetos El pirata al caer, las armas y los objetos, con mascara
+D 0x5EF0 0x64F0 marcador Los puntos
+D 0x64F0 0x7CF0 isla_del_tesoro Los puntos de la pantalla entera
+D 0x7CF0 0x7FF0 colores_de_la_isla_del_tesoro 768

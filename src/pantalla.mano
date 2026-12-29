@@ -1,0 +1,13 @@
+# Black Beard, pantalla: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x9C40 ensenia_la_pantalla Prepara el VDP y copia el dibujo
+C 0x9C84 el papel, a los bits de abajo
+C 0x9C85 van dos
+C 0x9C86 y tres; el brillo queda en el bit 3
+C 0x9C9A la tinta, a los cuatro bits de arriba
+C 0x9C9B van dos
+C 0x9C9C van tres
+C 0x9C9D y cuatro
+C 0x9CEB espera a que el haz acabe la imagen
+D 0x9CCD 0x9CE8 colores_del_spectrum El color del MSX para cada uno, y unos ceros
+D 0x9CF9 0xB4F9 puntos_de_la_pantalla Los tres tercios
+D 0xB4F9 0xB7FA colores_de_la_pantalla 768, como los del Spectrum

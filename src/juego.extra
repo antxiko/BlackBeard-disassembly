@@ -1,0 +1,10 @@
+C 0x8405 no era la del reloj: vuelve sin hacer nada
+C 0x855D si el escalon es positivo, lo suma tal cual
+C 0x87BF ya esta en el bit de esta voz
+C 0x8845 dos bytes por elemento
+C 0x964D dos bytes por direccion
+C 0xA3D1 no era la del reloj: vuelve sin hacer nada
+C 0xABBA cuatro bytes por dibujo
+C 0xABBB direccion, ancho y alto
+C 0xAD4D cuatro bytes por clase
+C 0xAD4E direccion, ancho y alto

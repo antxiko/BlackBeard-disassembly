@@ -1,0 +1,28 @@
+0x8400  # interrupcion del juego: 0xA41C pone jp 0x8400 en 0x38
+0x8428  # nadie la llama; se traza para leerla
+0x866D  # orden 0x80 de la musica, tabla 0x8926
+0x8676  # orden 0x83 de la musica, tabla 0x8926
+0x868B  # orden 0x81 de la musica, tabla 0x8926
+0x8696  # orden 0x8B de la musica, tabla 0x8926
+0x86BB  # orden 0x85 de la musica, tabla 0x8926
+0x86D5  # orden 0x88 de la musica, tabla 0x8926
+0x86E9  # orden 0x84 de la musica, tabla 0x8926
+0x86ED  # orden 0x82 de la musica, tabla 0x8926
+0x86FC  # orden 0x86 de la musica, tabla 0x8926
+0x871F  # orden 0x8A de la musica, tabla 0x8926
+0x8733  # orden 0x87 de la musica, tabla 0x8926
+0x877C  # orden 0x89 de la musica, tabla 0x8926
+0x87D3  # orden 0x8C de la musica, tabla 0x8926
+0x87EF  # orden 0x8D de la musica, tabla 0x8926
+0x8800  # orden 0x8E de la musica, tabla 0x8926
+0x92AC  # jp del cargador
+0x96F8  # el jr de 0x96F6 salta aqui dentro: se cambia sobre la marcha
+0x9755  # el jr de 0x9753 salta aqui dentro
+0x9BC5  # nadie la llama; se traza para leerla
+0x9C93  # elige_la_palanca la pone en el call de 0x9380
+0xA3CC  # interrupcion: el arranque pone jp 0xA3CC en 0x38
+0xA5CF  # nadie la llama; se traza para leerla
+0xA678  # la mete en la pila la de 0xA5CF
+0xAC51  # el jr de 0xAC4F salta aqui dentro: se cambia sobre la marcha
+0xAC8A  # el jr de 0xAC88 salta aqui dentro
+0xB00C  # nadie la llama; se traza para leerla

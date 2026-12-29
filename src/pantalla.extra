@@ -1,0 +1,8 @@
+C 0x9C84 el papel, a los bits de abajo
+C 0x9C85 van dos
+C 0x9C86 y tres; el brillo queda en el bit 3
+C 0x9C9A la tinta, a los cuatro bits de arriba
+C 0x9C9B van dos
+C 0x9C9C van tres
+C 0x9C9D y cuatro
+C 0x9CEB espera a que el haz acabe la imagen

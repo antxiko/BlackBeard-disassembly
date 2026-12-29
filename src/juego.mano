@@ -1,0 +1,333 @@
+# Black Beard, juego: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0x8400 interrupcion_del_menu La musica, cincuenta veces por segundo
+L 0x8428 suelto_busca_voz_libre Mira la voz A y las siguientes; nadie la llama
+L 0x8454 prepara_la_voz Borra la ficha de la voz A y le apunta la partitura DE
+L 0x8473 toca_la_musica Las tres voces, la envolvente del ruido y al PSG
+L 0x8481 una_voz Descuenta su nota y, si se acaba, lee la siguiente
+L 0x84A0 lee_la_partitura Una nota, o una orden si el byte pasa de 0x7F
+L 0x84AF es_una_nota Saca su periodo de la tabla, con el transporte de la voz
+L 0x84C2 empieza_la_nota Enciende el canal y arranca las envolventes
+L 0x84DA deja_la_partitura Guarda por donde va y pone la duracion
+L 0x84EC sigue_la_nota Un cuadro menos de esta nota
+L 0x8501 paso_de_volumen Una de las dos partes de la envolvente de volumen
+L 0x8542 paso_de_tono Una de las tres partes de la envolvente de tono
+L 0x85A5 saca_la_voz Volumen y periodo de esta voz, a la copia de los registros
+L 0x85D7 envolvente_del_ruido Mueve el periodo del ruido
+L 0x8621 arranca_el_volumen Carga las dos partes de la envolvente de volumen
+L 0x8639 arranca_el_tono Carga las tres partes de la envolvente de tono
+L 0x8651 arranca_el_ruido Carga las dos partes de la envolvente del ruido
+L 0x866D orden_volumen El byte que sigue es el volumen
+L 0x8676 orden_duracion El byte que sigue es la duracion, por el tempo
+L 0x868B orden_mezcla Tono, ruido o los dos
+L 0x8696 orden_fin Calla la voz
+L 0x86BB orden_tempo Saca el tempo de una division
+L 0x86D5 orden_ruido Fija el periodo del ruido
+L 0x86E9 orden_silencio Espera sin tocar
+L 0x86ED orden_desde_el_principio Vuelve al comienzo de la partitura
+L 0x86FC orden_ligadura Suma varias duraciones
+L 0x871F orden_dan_vueltas Marca que envolventes se repiten
+L 0x8733 orden_instrumento Copia 15 bytes de la tabla de instrumentos
+L 0x877C orden_instrumento_de_ruido Copia 6 bytes de la tabla del ruido
+L 0x87B6 mezcla_del_canal Pone los bits de esta voz en el registro 7
+L 0x87D3 orden_frase Salta a una frase y guarda por donde iba
+L 0x87EF orden_fin_de_frase Vuelve a donde estaba
+L 0x8800 orden_transporte Sube o baja las notas de esta voz
+L 0x880A transporte_de_la_voz HL, donde se guarda
+L 0x8815 multiplica HL = A por DE
+L 0x882A divide BC entre DE
+L 0x8844 elemento_de_la_tabla HL, la palabra A de la tabla HL
+L 0x8851 manda_al_psg Los once primeros registros, de la copia al PSG
+L 0x8DFE calla_las_tres_voces Las tres, a una partitura vacia
+L 0x92AC arranque Pila, musica, una tecla y la pantalla del marcador
+L 0x92DA partida_nueva Menu, y todo a su sitio
+L 0x9317 una_vuelta La vuelta entera de la partida
+L 0x936A truco_de_las_vidas U, X, Y y Z a la vez: cambia el dec a de 0x960A por un or a
+L 0x9379 mueve_al_pirata Lee el mando, lo tuerce si esta borracho, anda y dispara
+L 0x9398 pinta_al_pirata Segun hacia donde mira y su paso
+L 0x93CE segun_el_mando Las ocho direcciones
+L 0x93FC mira_el_disparo Uno por pulsacion
+L 0x9414 anda_a_la_derecha Seis puntos, si no hay nada delante
+L 0x9430 avanza_a_la_derecha Y si se acerca al borde, corre la pantalla
+L 0x9441 gira_hacia_la_derecha Primero se da la vuelta
+L 0x944B anda_a_la_izquierda Seis puntos, si no hay nada delante
+L 0x9467 avanza_a_la_izquierda Y si se acerca al borde, corre la pantalla
+L 0x9478 gira_hacia_la_izquierda Primero se da la vuelta
+L 0x9481 anda_hacia_abajo Seis puntos, si no hay nada delante
+L 0x949C avanza_hacia_abajo Y si se acerca al borde, corre la pantalla
+L 0x94AD gira_hacia_abajo Primero se da la vuelta
+L 0x94B7 anda_hacia_arriba Seis puntos, si no hay nada delante
+L 0x94D2 avanza_hacia_arriba Y si se acerca al borde, corre la pantalla
+L 0x94E3 gira_hacia_arriba Primero se da la vuelta
+L 0x94ED anda_arriba_y_derecha En diagonal
+L 0x9519 anda_arriba_e_izquierda En diagonal
+L 0x9545 anda_abajo_y_derecha En diagonal
+L 0x9571 anda_abajo_e_izquierda En diagonal
+L 0x959D tope_por_la_derecha Si es el borde del plano, no sigue
+L 0x95AF tope_por_la_izquierda Si es el borde del plano, no sigue
+L 0x95BD tope_por_arriba Si es el borde del plano, no sigue
+L 0x95CB tope_por_abajo Si es el borde del plano, no sigue
+L 0x95D9 cae_el_pirata Ocho dibujos, y se pierde una vida
+L 0x95F8 pierde_una_vida Una calavera menos en la bandera, fuerza llena, y a la zona de al lado si cayo por una trampa
+L 0x962A otra_vida Pinta las que quedan y lo pone otra vez
+L 0x9664 fin_de_la_partida Sin vidas: al menu
+L 0x968F pinta_una_figura_grande A, hacia donde mira; HL y DE, sus dibujos y su mascara
+L 0x96BA pinta_las_lineas_que_se_ven Con mascara, corridas los puntos que hagan falta
+L 0x96F2 corre_los_puntos Tres bytes y la mascara; el jr se cambia para entrar mas adelante
+L 0x96F8 corre_la_mascara Un punto por cada cuatro instrucciones; se entra segun los que falten
+L 0x9753 corre_el_dibujo Lo mismo, con el dibujo
+L 0x9755 corre_el_dibujo_dentro Un punto por cada cuatro instrucciones
+L 0x97AD pintala_del_reves De abajo arriba
+L 0x97C7 al_empezar Donde sale, treinta balas, tres vidas
+L 0x983D monta_la_ventana Siete por siete losetas del plano, al bufer
+L 0x987F una_loseta_entera Treinta y dos lineas, y luego sus colores
+L 0x9899 una_loseta_del_reves Treinta y dos lineas hacia arriba
+L 0x98B5 donde_esta_la_loseta HL = 0x2328 mas 144 por A
+L 0x98CB corre_la_pantalla Lo que haya pedido el pirata, de ocho en ocho puntos
+L 0x98EB corre_hacia_abajo Una casilla, y cada cuatro, una loseta mas
+L 0x993B corre_hacia_arriba Una casilla, y cada cuatro, una loseta menos
+L 0x99A1 corre_de_lado Si hace falta
+L 0x99C2 corre_a_la_derecha Una casilla, y cada cuatro, una loseta mas
+L 0x9A04 corre_a_la_izquierda Una casilla, y cada cuatro, una loseta menos
+L 0x9A5A choca_por_la_derecha Mira las casillas de delante
+L 0x9A6B choca_por_la_izquierda Mira las casillas de delante
+L 0x9A7C choca_por_arriba Mira las casillas de delante
+L 0x9A8D choca_por_abajo Mira las casillas de delante
+L 0x9A9C de_puntos_a_casillas B y C entre ocho
+L 0x9AA8 mira_un_rectangulo NZ si alguna casilla tiene el bit 6 del color, que aqui quiere decir que no se pasa
+L 0x9AC0 choca_arriba_y_derecha Las dos
+L 0x9AC7 choca_arriba_e_izquierda Las dos
+L 0x9ACE choca_abajo_y_derecha Las dos
+L 0x9AD5 choca_abajo_e_izquierda Las dos
+L 0x9ADC cruza_la_escalera Entre la cubierta y el camarote, por el borde
+L 0x9B1F columna_del_pirata En casillas del plano
+L 0x9B2D fila_del_pirata En casillas del plano
+L 0x9B38 pon_la_zona_nueva El plano, su ancho y el sitio
+L 0x9B74 linea_del_bufer HL, los puntos de la casilla B, C
+L 0x9B90 casilla_del_color HL, el color de la casilla B, C
+L 0x9BA7 ensenia_la_ventana Los tres tercios del bufer, a la VRAM
+L 0x9BC5 manda_los_colores Los del decorado, a la VRAM. Nadie la llama: por eso el barco se ve en blanco y negro
+L 0x9BE4 ensenia_un_tercio De arriba abajo, por columnas
+L 0x9C02 manda_un_tercio_de_colores Solo la llama manda_los_colores
+L 0x9C27 color_del_msx A medio hacer: busca dos veces el mismo color y deja la tinta igual que el papel
+L 0x9C5F lee_el_mando E, las cinco teclas
+L 0x9C67 una_del_mando De cinco
+L 0x9C7C mira_una_tecla Z si esta pulsada
+L 0x9C93 lee_la_palanca E, igual que lee_el_mando
+L 0x9CC4 colores_de_la_loseta Cuatro por cuatro, al bufer; nadie los ensenia
+L 0x9CEC colores_del_reves De abajo arriba
+L 0x9D19 un_color Cambia dos de los papeles por los que diga el plano
+L 0x9D44 pinta_al_reves Las lineas de BC, de atras adelante
+L 0x9D66 borra_el_arma Del marcador
+L 0x9D71 pinta_un_dibujo B columnas y C lineas de DE, en HL de la VRAM
+L 0x9D8B rellena_un_rectangulo B columnas y C lineas con el valor E
+L 0x9DA4 linea_siguiente_en_la_vram Al acabar una casilla pasa a la de debajo
+L 0x9DB2 rellena_casillas Ocho veces cada byte: colores
+L 0x9DD1 pinta_la_bandera Con tres calaveras
+L 0x9DD4 pinta_esa_bandera La que diga DE
+L 0x9DDD pinta_las_botellas Seis: la fuerza
+L 0x9DF5 repon_el_arma Si la hay
+L 0x9DFD espera Copia la memoria sobre si misma
+L 0x9E09 baja_la_fuerza Poco a poco, ella sola; al acabarse, muere
+L 0x9E4E ensenia_los_creditos Si nadie toca nada en el menu
+L 0x9E6A menu Tres opciones y jugar
+L 0x9EA6 escribe_el_menu Cuatro lineas
+L 0x9F03 redefine_y_elige Pregunta las teclas y deja puesto el teclado
+L 0x9F17 elige_la_palanca Cambia de donde se lee
+L 0x9F28 elige_el_teclado Cambia de donde se lee
+L 0x9F39 lee_las_opciones Del 1 al 3 y el 0
+L 0x9F4C borra_la_pantalla Los colores a negro
+L 0x9F61 pinta_una_letra Ocho lineas y su color
+L 0x9F8D escribe Un texto: su color y cuantas letras
+L 0x9FB2 linea_de_letras_siguiente Baja ocho puntos
+L 0x9FC7 espera_una_tecla Hasta que haya alguna
+L 0x9FCD espera_que_suelten Hasta que no haya ninguna
+L 0x9FD3 hay_alguna_tecla Las nueve filas
+L 0x9FE4 redefine_las_teclas Las seis
+L 0xA0BC nombre_de_la_tecla Si no es una letra
+L 0xA183 olvida_las_teclas Ninguna usada
+L 0xA194 pide_una_tecla Que no este usada
+L 0xA19A busca_tecla_pulsada Recorre las nueve filas del teclado
+L 0xA1B2 apunta_la_tecla Su fila y su bit
+L 0xA220 escribe_los_creditos Once lineas
+L 0xA3BB mira_la_pausa Y espera otra tecla
+L 0xA3CC interrupcion_de_la_partida Si hay un efecto apuntado, lo pone
+L 0xA40C manda_un_efecto Los registros del chip
+L 0xA41C empieza_la_musica Las tres voces, y la interrupcion del menu
+L 0xA4C8 ensenia_la_isla_del_tesoro A pantalla completa
+L 0xA4E7 a_la_vram BC bytes de HL
+L 0xA4F1 colores_a_la_vram Ocho veces cada uno
+L 0xA501 apunta_para_escribir HL, la direccion de la VRAM
+L 0xA510 apunta_para_leer HL, la direccion de la VRAM
+L 0xA51B guarda_la_pantalla De la VRAM a la memoria
+L 0xA528 repon_la_pantalla De la memoria a la VRAM
+L 0xA537 llena_la_vram BC veces E
+L 0xA545 negro_sobre_blanco Los tres tercios de la ventana: por eso no hay color
+L 0xA560 prepara_la_pantalla Registros, puntos, colores y casillas
+L 0xA571 pon_los_registros Los ocho del VDP
+L 0xA58C borra_los_puntos A cero
+L 0xA596 llena_los_colores Con el valor B
+L 0xA5AB casillas_en_orden Por columnas dentro de cada tercio
+L 0xA5C4 enciende_la_pantalla Registro 1
+L 0xA5CF suelto_lee_un_bloque Otra copia de la rutina de leer la cinta; nadie la llama
+L 0xA678 suelto_fin_de_lectura Apaga el motor
+L 0xA6AB abre_la_ventana Al cambiar de zona, desde el pirata hacia fuera
+L 0xA6AE un_poco_mas_abierta Cambia sus propios limites
+L 0xA713 prepara_la_ventana Los limites, alrededor del pirata
+L 0xA767 monta_lo_que_se_ve Como monta_la_ventana, pero recortado
+L 0xA7CC loseta_recortada Dentro de los limites
+L 0xA876 loseta_recortada_del_reves Dentro de los limites
+L 0xA92A mueve_lo_demas_de_lado Balas y enemigos, al correr la pantalla
+L 0xA96A mueve_lo_demas_a_lo_alto Balas y enemigos, al correr la pantalla
+L 0xA9AA borra_el_bufer Puntos y colores
+L 0xA9C5 loseta_del_plano HL, la casilla B, C del plano HL
+L 0xA9E2 mira_los_pasadizos Al disparar en su sitio, se cambia de zona
+L 0xAA36 centra_la_pantalla Antes de cambiar
+L 0xAA69 cambia_de_zona La que diga el pasadizo
+L 0xAAA0 dispara Una bala, si queda alguna
+L 0xAAB9 gasta_una_bala Con la pistola; las otras armas no gastan
+L 0xAAD3 pon_la_bala En las manos, y hacia donde mira
+L 0xAB46 mueve_las_balas Las doce
+L 0xAB5C una_bala Avanza, y mira si da en algo
+L 0xAB89 fuera_bala Hueco libre
+L 0xAB8F pinta_la_bala Bala, o de las otras, que giran
+L 0xAC0E se_sale Si ha dejado la ventana
+L 0xAC1F pinta_una_figura Con mascara, en cualquier punto
+L 0xAC51 corre_la_mascara_2 Un punto por cada dos instrucciones; se entra segun los que falten
+L 0xAC8A corre_el_dibujo_2 Un punto por cada dos instrucciones; se entra segun los que falten
+L 0xACC2 prepara_la_mascara Para los bordes
+L 0xACDD pinta_los_objetos Los que caigan en la ventana
+L 0xAD23 pinta_un_objeto En su casilla
+L 0xAD4D dibujo_del_objeto DE, el de la clase A
+L 0xAD5B recorta_por_los_lados Y por arriba
+L 0xAD8E recorta_del_reves Lo mismo, para las figuras al reves
+L 0xADB5 lo_que_se_ve Las casillas del plano que caben en la ventana
+L 0xADD8 reparte_los_objetos Al azar, entre los sitios de cada zona
+L 0xAE82 reparte_unos_cuantos B objetos en los sitios de esta lista
+L 0xAECC numero_al_azar Con la memoria como dado
+L 0xAEE1 mira_lo_que_coge Si esta encima de un objeto
+L 0xAF10 lo_coge Segun lo que sea
+L 0xAF4D coge_otra_arma No gasta balas
+L 0xAF59 bebe Con el 4, fuerza llena; el 5 lleva el mismo dibujo y emborracha
+L 0xAF69 coge_la_antorcha La lleva en la mano hasta el canion de cubierta
+L 0xAF73 coge_una_vida Una calavera mas
+L 0xAF9D coge_la_proteccion Cien vueltas sin que le toquen
+L 0xAFAB coge_el_mapa Y se acaba el juego
+L 0xB002 espera_larga Diez esperas
+L 0xB00C suelto_sale_del_juego Recupera la pila del principio y vuelve; nadie la llama
+L 0xB012 pon_las_trampas En el plano, y su aguante al azar
+L 0xB05F pisa_una_trampa Cruje, se abre y se cae
+L 0xB0A7 busca_la_trampa La de esta casilla
+L 0xB0D0 cambia_la_loseta La que se ve en el plano
+L 0xB117 se_cae_por_ella A la zona de abajo
+L 0xB140 se_ha_alejado El enemigo deja el sitio a otro
+L 0xB15E saca_enemigos Por los bordes, mientras falten
+L 0xB1D3 mira_hacia_el_pirata El rumbo del enemigo
+L 0xB228 mueve_a_los_enemigos Los nueve
+L 0xB249 enemigo_a_pie De cerca
+L 0xB270 da_un_paso Si no choca
+L 0xB35A enemigo_que_tira El otro
+L 0xB37B paso_hacia_arriba Un cuarto de casilla
+L 0xB392 paso_a_la_derecha Un cuarto de casilla
+L 0xB3A8 paso_hacia_abajo Un cuarto de casilla
+L 0xB3BF paso_a_la_izquierda Un cuarto de casilla
+L 0xB3D5 cae_el_enemigo Sus ultimas imagenes
+L 0xB450 cabe_ahi Ni pared ni otro enemigo
+L 0xB454 no_hay_pared En esas casillas
+L 0xB480 no_hay_otro_enemigo En esas casillas
+L 0xB4BA llena_los_cofres Reparte los nueve contenidos
+L 0xB4F4 mira_si_da_en_un_cofre Una bala de pistola, desde enfrente
+L 0xB542 abre_el_cofre Cambia sus dos losetas y deja lo que habia
+L 0xB5AA tira_desde_enfrente El pirata tiene que estar dos casillas por debajo
+L 0xB5D2 cierra_los_cofres Los diez, al empezar
+L 0xB631 borra_a_los_enemigos Los nueve
+L 0xB63F borra_las_balas Las doce
+L 0xB64D balas_contra_enemigos Cada una con cada uno
+L 0xB6C7 se_tocan Sin acarreo si dos cajas se cruzan
+L 0xB6D5 mira_si_lo_matan Enemigos y balas
+L 0xB767 lo_matan Si no lleva la proteccion
+L 0xB784 pinta_el_arma En el marcador, si no hay proteccion
+L 0xB78B pinta_ese_objeto En el marcador
+L 0xB79E dispara_un_enemigo Si esta en su linea
+L 0xB861 borracho Cambia las teclas al azar
+L 0xB8A9 abordaje_sin_fin Repone los doscientos enemigos mientras siga la pasarela
+L 0xB8B4 pinta_la_antorcha Mientras la lleva
+L 0xB8FC enciende_el_canion Detras del de cubierta, con la antorcha en la mano
+L 0xB93A vuela_la_bala Catorce pasos; al caer rompe la pasarela y no llegan mas enemigos
+L 0xB9A2 parpadea_la_proteccion En el marcador
+L 0xB9CF casilla_del_pirata En el plano, par
+L 0xB9EF saca_el_decimo_cofre Con los nueve abiertos y sin enemigos
+L 0xBA1A pinta_las_balas Dos cifras
+L 0xBA3E sin_municion Si faltan cofres por abrir, se acabo
+C 0x8405 no era la del reloj: vuelve sin hacer nada
+C 0x855D si el escalon es positivo, lo suma tal cual
+C 0x87BF ya esta en el bit de esta voz
+C 0x8845 dos bytes por elemento
+C 0x964D dos bytes por direccion
+C 0xA3D1 no era la del reloj: vuelve sin hacer nada
+C 0xABBA cuatro bytes por dibujo
+C 0xABBB direccion, ancho y alto
+C 0xAD4D cuatro bytes por clase
+C 0xAD4E direccion, ancho y alto
+D 0x8866 0x8926 periodos El periodo del PSG para cada nota, 96
+D 0x8926 0x8944 ordenes_de_la_musica La rutina de cada orden, de 0x80 a 0x8E
+D 0x8944 0x89E9 estado_de_la_musica La voz en curso, el tempo, la copia de los registros del PSG y las tres fichas de 46 bytes
+D 0x89E9 0x89F2 vueltas_de_la_musica Por donde seguir tras cada frase, y el transporte de cada voz
+D 0x89F2 0x8A5B instrumentos Los de la musica: siete, de quince bytes
+D 0x8A5B 0x8A67 instrumentos_de_ruido Los del ruido: dos, de seis bytes
+D 0x8A67 0x8A91 frases_de_la_musica Donde empieza cada una
+D 0x8A91 0x8BF5 notas_de_las_frases Las frases
+D 0x8BF5 0x8CEA musica_voz_1 La partitura, primera voz
+D 0x8CEA 0x8D03 musica_voz_2 La partitura, segunda voz
+D 0x8D03 0x8DFE musica_voz_3 La partitura, tercera voz
+D 0x8E16 0x8E5B variables Todas las de la partida
+D 0x8E5B 0x8E63 planos_de_las_zonas Donde empieza cada uno de los cuatro
+D 0x8E63 0x8E67 anchos_de_las_zonas En losetas: 36, 18, 36 y 30
+D 0x8E67 0x8EBB fichas_de_las_balas Doce, de siete bytes: cuatro del pirata y ocho de los enemigos
+D 0x8EBB 0x900C fichas_de_los_objetos Seis bytes cada una: clase, sitio, tamanio y zona
+D 0x900C 0x904B fichas_de_los_enemigos Nueve, de siete bytes
+D 0x904B 0x906F pasadizos Seis: donde hay que disparar, en que zona, a cual lleva y a que sitio
+D 0x906F 0x9097 que_se_reparte La clase de cada objeto, en orden
+D 0x9097 0x9100 sitios_para_los_objetos Parejas de columna y fila, zona por zona
+D 0x9100 0x9179 trampas Veinte, de seis bytes, y el 255 del final
+D 0x9179 0x91B5 aguante_de_las_trampas Lo que duran sus tres pasos
+D 0x91B5 0x91F3 cofres Diez, de seis bytes: donde estan, que llevan y donde lo dejan
+D 0x91F3 0x9207 cofres_cerrados Las dos losetas de cada uno
+D 0x9207 0x9210 que_llevan_los_cofres Los nueve contenidos, para repartirlos
+D 0x9210 0x921E pasos_del_canionazo Que dibujo va en cada uno de los catorce
+D 0x921E 0x922C avance_de_la_bala Lo que sube en cada paso
+D 0x922C 0x9248 dibujos_del_canionazo Donde esta cada uno, su ancho y su alto
+D 0x9248 0x92AC relleno_9248 Ceros
+D 0x93AE 0x93CE dibujos_del_pirata Cuatro de cada lado, y sus mascaras
+D 0x9667 0x9669 pila_del_basic La que habia al entrar
+D 0x9669 0x9673 pasos_al_caer_por_la_trampa Que dibujo va en cada uno
+D 0x9673 0x967B pasos_al_morir Que dibujo va en cada uno
+D 0x967B 0x968F dibujos_al_caer Donde esta cada uno, y sus mascaras
+D 0x9B58 0x9B68 colores_sin_uso Los del MSX para cada uno del Spectrum; nada los lee
+D 0x9B68 0x9B74 colores_de_la_proteccion Los dos con los que parpadea, y el de despues
+D 0x9C4F 0x9C5F colores_del_spectrum Solo los lee color_del_msx, que no se usa
+D 0x9C87 0x9C93 teclas_elegidas Fila y bit de las seis
+D 0x9ECA 0x9F03 texto_del_menu Color, cuantas letras y las letras
+D 0x9F44 0x9F4C teclas_del_menu Fila y bit del 1, el 2, el 3 y el 0
+D 0xA0CE 0xA183 nombres_de_teclas Las seis que se piden y las que no tienen letra
+D 0xA1D5 0xA21D letras_del_teclado La letra de cada tecla; el bit 7 dice que ya esta usada
+D 0xA21D 0xA220 tecla_que_se_pide Donde se guarda y cual ha sido
+D 0xA286 0xA3BA textos Creditos, falta de municion y el mapa del tesoro
+D 0xA3BA 0xA3BB cuenta_de_la_fuerza Una de cada ocho vueltas
+D 0xA43F 0xA444 efecto_pedido Cual hay que poner; 255, ninguno
+D 0xA444 0xA454 efectos Donde esta cada uno de los ocho
+D 0xA454 0xA4C8 registros_de_los_efectos Cuantos, y cada registro del chip con su valor
+D 0xA584 0xA58C registros_del_vdp Del 7 al 0
+D 0xA687 0xA6AB dibujos_de_los_objetos De nueve clases: donde esta, ancho y alto
+D 0xABDE 0xAC0E dibujos_de_las_balas Las que giran, tres de cada, con su ancho y su alto
+D 0xB410 0xB450 dibujos_de_los_enemigos Dos clases: cuatro de cada lado, y sus mascaras
+D 0xB8A8 0xB8A9 cuenta_de_la_borrachera Una de cada cuatro vueltas
+D 0xBA7E 0xBC7E banderas Una por cada numero de calaveras
+D 0xBC7E 0xBC8E botella La del marcador
+D 0xBC8E 0xBEAE bala_de_canion Siete dibujos: crece, cae y revienta
+D 0xBEAE 0xC008 letras Ocho bytes cada una, desde la 0
+D 0xC008 0xC18E letras_y_dibujos Las demas letras y piezas del marcador
+D 0xC18E 0xC69E plano_de_la_cubierta 36 por 18 losetas: colores y loseta
+D 0xC69E 0xC926 plano_del_camarote 18 por 18 losetas
+D 0xC926 0xCE36 plano_de_la_bodega 36 por 18 losetas
+D 0xCE36 0xD26E plano_de_abajo 30 por 18 losetas
+D 0xD26E 0xD3FF colores_del_marcador_y_dibujos Los del marcador, y dos figuras mas

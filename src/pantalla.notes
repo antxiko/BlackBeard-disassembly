@@ -1,0 +1,73 @@
+# Generado por tools/anota.py a partir de src/pantalla.mano. No se edita.
+L 0x9C40 ensenia_la_pantalla Prepara el VDP y copia el dibujo
+D 0x9CCD 0x9CE8 colores_del_spectrum El color del MSX para cada uno, y unos ceros
+D 0x9CF9 0xB4F9 puntos_de_la_pantalla Los tres tercios
+D 0xB4F9 0xB7FA colores_de_la_pantalla 768, como los del Spectrum
+C 0x9c40 los tres tercios
+C 0x9c49 HL pasa a DE: los tres tercios
+C 0x9c4b al VDP
+C 0x9c52 al VDP
+C 0x9c54 tiempo muerto: el VDP no va mas deprisa
+C 0x9c55 tiempo muerto: el VDP no va mas deprisa
+C 0x9c56 HL pasa a DE, y al reves
+C 0x9c57 lee el byte que toca: a la VRAM
+C 0x9c58 a la VRAM
+C 0x9c5a HL al byte siguiente, para la proxima
+C 0x9c5b BC, una vuelta menos
+C 0x9c5c queda algo en BC?
+C 0x9c5d cero si los dos bytes de BC lo son
+C 0x9c5e no: atras, a 0x9C57: a la VRAM
+C 0x9c66 al VDP
+C 0x9c6b al VDP
+C 0x9c73 768, como los del Spectrum
+C 0x9c76 guarda BC: hace falta para otra cosa
+C 0x9c77 lee 768, como los del Spectrum
+C 0x9c78 mira si A es cero
+C 0x9c79 si: adelante, a 0x9CA1
+C 0x9c7b guarda HL: hace falta para otra cosa
+C 0x9c7c guarda BC: hace falta para otra cosa
+C 0x9c84 el papel, a los bits de abajo
+C 0x9c85 van dos
+C 0x9c86 y tres; el brillo queda en el bit 3
+C 0x9c8d el color del MSX para cada uno, y unos ceros
+C 0x9c93 el color del MSX para cada uno, y unos ceros
+C 0x9c99 lee el byte que toca: la tinta, a los cuatro bits de arriba
+C 0x9c9a la tinta, a los cuatro bits de arriba
+C 0x9c9b van dos
+C 0x9c9c van tres
+C 0x9c9d y cuatro
+C 0x9c9f BC otra vez, como en 0x9C7C
+C 0x9ca0 HL otra vez, como en 0x9C7B
+C 0x9ca4 HL al byte siguiente, para la proxima
+C 0x9ca5 HL pasa a DE, y al reves
+C 0x9ca6 guarda BC: hace falta para otra cosa (al VDP)
+C 0x9ca7 guarda A y banderas: hace falta para otra cosa (al VDP)
+C 0x9ca9 al VDP
+C 0x9cb0 al VDP
+C 0x9cb2 tiempo muerto: el VDP no va mas deprisa
+C 0x9cb3 tiempo muerto: el VDP no va mas deprisa
+C 0x9cb4 A y banderas otra vez: a la VRAM
+C 0x9cb6 a la VRAM
+C 0x9cb9 no: atras, a 0x9CB6: a la VRAM
+C 0x9cbd no: atras, a 0x9CB6: a la VRAM
+C 0x9cc0 BC otra vez, como en 0x9CA6
+C 0x9cc2 HL pasa a DE, y al reves
+C 0x9cc3 BC otra vez, como en 0x9C76
+C 0x9cc4 BC, una vuelta menos
+C 0x9cc5 queda algo en BC?
+C 0x9cc6 cero si los dos bytes de BC lo son
+C 0x9cc7 no: atras, a 0x9C76
+C 0x9cc9 adelante, a 0x9CE8: al VDP
+C 0x9ccc fin de ensenia_la_pantalla
+C 0x9ce8 al VDP
+C 0x9cea es cero? (al VDP)
+C 0x9ceb espera a que el haz acabe la imagen
+C 0x9cee al VDP
+C 0x9cf2 al VDP
+C 0x9cf6 al VDP
+C 0x9cf8 fin de ensenia_la_pantalla
+L 0x9c57 ensenia_la_pantalla_1
+L 0x9c76 ensenia_la_pantalla_2
+L 0x9ca1 ensenia_la_pantalla_3
+L 0x9cb6 ensenia_la_pantalla_4
+L 0x9ce8 ensenia_la_pantalla_5

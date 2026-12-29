@@ -1,0 +1,96 @@
+8944 que voz es
+8945 el tempo
+8946 la copia de los registros del PSG
+894c el periodo del ruido
+894d la mezcla de los canales
+894e la copia de los volumenes
+8951 las fichas de las voces
+89db las cuentas del ruido
+89e5 que envolventes se repiten
+89e6 el ruido de base
+89e7 lo que suma su envolvente
+89e8 que voz lleva el ruido
+8e20 hacia donde mira el pirata
+8e21 si acaba de girar
+8e22 el paso del pirata
+8e23 la X del pirata
+8e24 la Y del pirata
+8e25 la fuerza
+8e26 las vidas
+8e27 el arma
+8e28 lo que le dura la borrachera
+8e29 las balas de la pistola
+8e2b la mascara que se esta pintando
+8e2d el sitio de la figura
+8e2e la fila de la figura
+8e2f lo que falta por correr a lo alto
+8e30 lo que falta por correr de lado
+8e31 la columna del plano
+8e32 la fila del plano
+8e33 las lineas de la figura
+8e36 los colores que da el plano
+8e37 los enemigos que faltan por salir
+8e38 los pasos de la caida
+8e39 si cae por una trampa
+8e3a por donde va la caida
+8e3c lo que dura la proteccion
+8e3d los cofres abiertos
+8e3e las pistolas cogidas
+8e3f si sigue pulsado el disparo
+8e40 el mando leido
+8e41 la zona del barco
+8e42 el cuarto de loseta, de lado
+8e43 el cuarto de loseta, a lo alto
+8e44 el ancho del plano
+8e45 donde empieza la ventana en el plano
+8e47 donde empieza el bufer de puntos
+8e49 donde empieza el bufer de colores
+8e4b un apunte de paso
+8e4c otro apunte de paso
+8e4d un tercer apunte
+8e4e lo que falta por abrir la ventana
+8e4f la linea que se monta
+8e50 la columna que se monta
+8e51 la mascara del borde
+8e52 la mascara del borde, del reves
+8e53 el dado
+8e55 el final de la lista de objetos
+8e57 si se ha roto la pasarela
+8e58 la antorcha, 255 en la mano, y luego los pasos del canionazo
+8e59 la columna de la bala de canion
+8e5a la fila de la bala de canion
+8e5b los planos de las zonas
+8e63 los anchos de las zonas
+8e67 las balas
+8e83 las balas de los enemigos
+8ebb los objetos
+900c los enemigos
+904b los pasadizos
+9100 las trampas
+91b5 los cofres
+9207 que llevan los cofres
+9381 de donde se lee el mando
+960a el dec a de las vidas, que cambia el truco
+9667 la pila del BASIC
+979d un operando que se cambia sobre la marcha
+9754 cuanto se corre el dibujo
+a21d la tecla que se pide
+a21f que tecla ha sido
+a2f8 la espera del menu
+a3ba la cuenta de la fuerza
+a43f el efecto pedido
+a7d7 el limite de arriba de la ventana que se abre
+a7db el limite de abajo de la ventana que se abre
+a7ec el limite derecho de la ventana que se abre
+a82c el limite de arriba, en colores
+a831 el limite de abajo, en colores
+a83b el limite izquierdo, en colores
+a840 el limite derecho, en colores
+a88c el limite de abajo, para las del reves
+a89b el limite derecho, para las del reves
+a8e5 el limite de abajo, en colores y del reves
+a8f4 el limite derecho, en colores y del reves
+ac89 cuanto se corre el dibujo
+ae91 el azar que cabe en esta lista
+b8a8 la cuenta de la borrachera
+c1cb la loseta de la pasarela en el plano

@@ -1,0 +1,9 @@
+# Black Beard, cargador: lo escrito a mano (work/notas.txt y work/gen.py)
+L 0xD6D8 lee_la_cinta Busca la RAM y lee los cuatro bloques
+L 0xD71F lee_un_bloque La LD-BYTES del Spectrum, con los puertos del MSX
+L 0xD7C8 fin_de_lectura Apaga el motor y repone el borde
+L 0xD7E6 ranura_de_la_pagina_0 La que encontro ranuras.asm
+L 0xD7EB ranura_de_la_pagina_1 La que encontro ranuras.asm
+L 0xD7F0 ranura_de_la_pagina_2 La que encontro ranuras.asm
+L 0xD805 cambia_esa_ranura Con su subranura
+D 0xD7D7 0xD7E6 suelto_D7D7 Las otras tres entradas de lo que sigue, para las ranuras de antes
